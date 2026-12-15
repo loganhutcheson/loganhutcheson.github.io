@@ -28,7 +28,7 @@ a year of work across three model generations: training my own Stable Diffusion 
 ## version 2 — Qwen + ComfyUI on Modal
 
 - **workflow:** moved to Qwen Image Edit 2509 BF16 wired through a 24-node ComfyUI graph (3 reference images, 8-step Lightning LoRA, and ControlNet Union with DWPose + Depth Anything).
-- **Modal & warm-boot UX:** packaged the weights and ComfyUI graph onto serverless [Modal](https://modal.com/) GPUs. cold starts timed out requests, so the page sends a [warm-up ping](https://github.com/loganhutcheson/bloxstyle/commit/0d9cbd3) on load to start the GPU before anyone clicks generate.
+- **Modal & warm-boot UX:** packaged the weights and ComfyUI graph onto serverless [Modal](https://modal.com/) GPUs. cold starts timed out requests, so the page sends a [warm-up ping](https://github.com/loganhutcheson/bloxstyle/commit/992776a) on load to start the GPU before anyone clicks generate.
 - **product stack:** added Google sign-in, Prisma credit tracking with automatic refunds on upstream errors, and Stripe checkout.
 
 <p><a href="{{ '/assets/images/roblox-clothing/qwen-comfyui.png' | relative_url }}" aria-label="Full image: 24-node Qwen Image Edit ComfyUI workflow graph"><img src="{{ '/assets/images/roblox-clothing/qwen-comfyui.webp' | relative_url }}" width="1600" height="1274" style="width:100%;height:auto;border-radius:6px;display:block;margin:24px 0" alt="24-node Qwen Image Edit ComfyUI workflow graph"></a></p>
