@@ -36,12 +36,12 @@ for (const row of document.querySelectorAll('.project')) {
 
 async function refreshActivity() {
   try {
-    const response = await fetch('https://api.github.com/users/loganhutcheson/repos?sort=pushed&per_page=5',
+    const response = await fetch('https://api.github.com/users/loganhutcheson/repos?sort=pushed&per_page=8',
       { credentials: 'omit', referrerPolicy: 'no-referrer' });
     if (!response.ok) return;
     const links = [];
     for (const repo of await response.json()) {
-      if (repo.private || !repo.pushed_at) continue;
+      if (repo.private || repo.archived || repo.name === 'loganhutcheson' || !repo.pushed_at) continue;
       const link = document.createElement('a');
       link.href = 'https://github.com/loganhutcheson/' + encodeURIComponent(repo.name) + '/commits/';
       link.textContent = repo.name;
