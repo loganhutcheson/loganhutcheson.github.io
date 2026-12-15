@@ -1,10 +1,19 @@
 # loganhutcheson.com
 
-personal portfolio, hosted on GitHub Pages.
+Personal portfolio hosted on GitHub Pages.
 
-- `index.html`: selected work and contact links
-- `_posts/`: project notes
-- `_layouts/post.html` and `assets/css/site.css`: shared layout
-- `resume/`: résumé source; `resume.pdf`: published copy
+| Path | Contents |
+| --- | --- |
+| `index.html` | Selected work and contact links |
+| `_posts/` | Project write-ups (`jetson stuff`, `bloxstyle`, `distributed systems`) |
+| `building-a-workflow.html` | Keyboard-first macOS/Linux workflow page |
+| `_layouts/post.html`, `assets/css/site.css` | Shared layout and styling |
+| `resume/`, `resume.pdf` | Published résumé source and PDF |
 
-run `bin/dev` for a local Jekyll preview. pushing `main` publishes through GitHub Pages.
+## Local preview & deploy
+
+```sh
+bin/dev
+```
+
+Pushing to `main` publishes automatically via GitHub Pages.
