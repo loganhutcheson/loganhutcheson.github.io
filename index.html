@@ -6,16 +6,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logan Hutcheson — Embedded Systems &amp; Networking</title>
-<meta name="description" content="Software engineer working on embedded Linux, platform bring-up, and networking. selected projects in Jetson sensor integration, distributed systems, and image editing.">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=project-links">
+<meta name="description" content="Software engineer working on embedded Linux, platform bring-up, and networking. Projects in Jetson sensor integration, distributed systems, and image editing.">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=short-list">
 </head>
-<body>
+<body class="home">
 <main>
 <header>
-<p class="eyebrow">embedded systems · Linux · networking</p>
-<h1>logan hutcheson</h1>
-<p class="intro">software engineer working across hardware and Linux.</p>
-<p class="muted">at Cisco: IOS XE routing, embedded Linux, and platform bring-up.</p>
+<h1>Logan Hutcheson</h1>
+<p><strong>Software engineer · Cisco</strong><br>Embedded Linux &amp; networking</p>
+<button hidden type="button"><img src="assets/images/dragon.png" alt="Pixel dragon" width="512" height="512"><span aria-hidden="true"></span></button>
 <nav aria-label="Contact and profiles">
 <a href="mailto:loganchutcheson@gmail.com">email</a>
 <a href="https://github.com/loganhutcheson">github</a>
@@ -24,36 +23,50 @@
 </nav>
 </header>
 <section aria-labelledby="projects">
-<h2 id="projects">selected projects</h2>
+<h2 id="projects">Projects</h2>
 <article class="project">
 <span class="number" aria-hidden="true">01</span><div>
-<p class="meta">PyTorch / Diffusers / TypeScript / Three.js / Modal</p>
-<h3><a href="{{ '/2026/09/12/roblox-clothing-generator.html' | relative_url }}">bloxstyle <span aria-hidden="true">→</span></a></h3>
-<p>three generations of diffusion-backed Roblox UV clothing tools—from a custom SD 1.5 LoRA and Qwen/ComfyUI pipeline to 4-step FLUX.2 masked editing with a live 3D preview.</p>
-<div class="project-links"><a href="https://github.com/loganhutcheson/bloxstyle">source</a></div>
+<h3><a href="{{ '/2026/09/12/roblox-clothing-generator.html' | relative_url }}">Bloxstyle <span aria-hidden="true">→</span></a></h3>
+<p>Roblox clothing · 3D preview</p>
+<div class="project-links"><a href="https://github.com/loganhutcheson/bloxstyle">code</a></div>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">02</span><div>
-<p class="meta">C++20 / Python / TensorRT / Linux</p>
-<h3><a href="{{ '/2026/03/24/jetson-project-1.html' | relative_url }}">jetson stuff <span aria-hidden="true">→</span></a></h3>
-<p>an 8 GB Jetson Orin Nano Super that’s lived four lives: CSI camera/OLED bring-up, a 25 ms TensorRT driving-model server, a JetPack 7.2.2 OTA, and local Qwen3.5-9B at 12.8 tok/s.</p>
-<div class="project-links"><a href="https://github.com/loganhutcheson/jetson-lab">source</a></div>
+<h3><a href="{{ '/2026/03/24/jetson-project-1.html' | relative_url }}">Jetson Orin Nano <span aria-hidden="true">→</span></a></h3>
+<p>Qwen3.5-9B · 12.8 tokens/s</p>
+<div class="project-links"><a href="https://github.com/loganhutcheson/jetson-lab">code</a></div>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">03</span><div>
-<p class="meta">Go / RPC / concurrency</p>
-<h3><a href="{{ '/2026/10/31/distributed-systems.html' | relative_url }}">distributed systems <span aria-hidden="true">→</span></a></h3>
-<p>MIT 6.824 in Go—race-clean key/value server, MapReduce, and full Raft (3A–3D), plus two notes on coding with agents a year apart.</p>
-<div class="project-links"><a href="https://github.com/loganhutcheson/distributed-systems">source</a></div>
+<h3><a href="{{ '/2026/10/31/distributed-systems.html' | relative_url }}">Distributed systems <span aria-hidden="true">→</span></a></h3>
+<p>Go · MapReduce · Raft</p>
+<div class="project-links"><a href="https://github.com/loganhutcheson/distributed-systems">code</a></div>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">04</span><div>
-<p class="meta">tmux / Lua / Ghostty / cmux / Codex / agy</p>
-<h3><a href="{{ '/building-a-workflow/' | relative_url }}">building a workflow <span aria-hidden="true">→</span></a></h3>
-<p>my keyboard-first macOS and Linux setup—same muscle memory across personal and work machines, zero mouse hunting.</p>
+<h3><a href="{{ '/building-a-workflow/' | relative_url }}">Workflow <span aria-hidden="true">→</span></a></h3>
+<p>Keyboard-first macOS &amp; Linux</p>
+</div></article>
+<article class="project">
+<span class="number" aria-hidden="true">05</span><div>
+<h3><a href="https://github.com/loganhutcheson/hackerrank-orchestrate-october26">HackerRank Orchestrate ↗</a></h3>
+<p>AI agents · Account auditing</p>
 </div></article>
 </section>
-<footer>Research Triangle Park, NC</footer>
+<footer><a href="https://github.com/loganhutcheson/git-koi">Dragon source</a> · Research Triangle Park, NC</footer>
 </main>
+<script>
+    const dragon = document.querySelector('button');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function animate(playing) {
+      dragon.querySelector('img').src = 'assets/images/dragon.' + (playing ? 'gif' : 'png');
+      dragon.querySelector('span').textContent = playing ? 'Ⅱ' : '▶';
+      dragon.setAttribute('aria-label', playing ? 'Pause dragon' : 'Play dragon');
+      dragon.onclick = () => animate(!playing);
+    }
+    animate(!motion.matches);
+    motion.addEventListener('change', () => animate(!motion.matches));
+    dragon.hidden = false;
+  </script>
 </body>
 </html>

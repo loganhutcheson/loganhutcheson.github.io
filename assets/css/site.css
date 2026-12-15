@@ -34,3 +34,31 @@ h1{color:#f92672}h2,h3{color:#a6e22e}.eyebrow{color:#e6db74}.project .meta{color
 .image-row a { display: grid; align-items: center; }
 .image-row img { display: block; }
 #projects { scroll-margin-top: 1.25rem; }
+
+.home header { position: relative }
+.home h1 { font-size: clamp(1.6rem, 5vw, 3.2rem); max-width: 76% }
+.home button {
+  position: absolute; top: -20px; right: 0; width: min(23%, 160px);
+  border: 0; background: transparent; color: var(--accent); cursor: pointer; padding: 0;
+}
+.home button img { display: block; width: 100%; height: auto; image-rendering: pixelated }
+.home button span { position: absolute; right: 0; bottom: 0 }
+.home button:focus-visible { outline: 2px solid var(--accent) }
+.home .project { padding: 16px 0; grid-template-columns: 2ch 1fr }
+.home .project > div { display: grid; grid-template-columns: 1fr auto; column-gap: 12px }
+.home .project p { grid-column: 1 / -1; font-size: .94rem; margin: 0 }
+.home h3 { margin-bottom: 4px }
+.home h3 a { text-decoration: none; display: inline-block }
+.home .project-links { grid-area: 1 / 2 }
+.home .project:is(:hover,:focus-within) .number { color: #f92672 }
+@media (prefers-reduced-motion: no-preference) {
+  .home h3 a { transition: transform .16s }
+  .home h3 a:hover { transform: translateX(5px) }
+}
+@media (max-width: 640px) {
+  .home h1 { max-width: 10ch }
+  .home button { top: -10px; width: min(30%, 98px) }
+  .home .project { grid-template-columns: 1fr }
+  .home .number { display: none }
+  .home h3 { font-size: 1.1rem }
+}
