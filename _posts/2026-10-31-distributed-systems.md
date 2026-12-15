@@ -1,29 +1,29 @@
 ---
 layout: post
 title: "distributed systems"
-description: "MIT 6.824 / 6.5840 labs in Go—key/value server, MapReduce, and Raft (3A–3D) passing under go test -race—plus two notes on coding with agents a year apart."
+description: "MIT 6.824 labs in Go: key/value server, MapReduce and Raft, plus two notes on coding with agents a year apart."
 ---
 
-working through [MIT 6.824](https://pdos.csail.mit.edu/6.824/) in Go to get real reps on concurrency, RPC retries, and consensus without hiding behind a framework. all three labs live in one repo with their original commit histories preserved.
+the [MIT 6.824](https://pdos.csail.mit.edu/6.824/) labs in Go, to practice concurrency, RPC retries and consensus. all three labs are in one repo with their original commit history.
 
 [source](https://github.com/loganhutcheson/distributed-systems)
 
 ## key/value server (`kv-server/`)
 
-- linearizable `Get`, `Put`, and `Append` over an unreliable network with dropped and duplicated RPCs.
-- client-ID and sequence-number deduplication with retry loops so repeated writes never double-apply.
-- passes `go test -race ./kvsrv` cleanly.
+- linearizable `Get`, `Put` and `Append` over a network that drops and duplicates RPCs.
+- client IDs and sequence numbers so a retried write applies once.
+- passes `go test -race ./kvsrv`.
 
 ## MapReduce (`map-reduce/`)
 
-- ~660 lines of Go split across `coordinator.go`, `worker.go`, and `rpc.go`: task scheduling, intermediate file partitioning, atomic temp-file renames, and straggler timeout reassignment when a worker dies mid-job.
-- passes the full `test-mr.sh` suite, including worker crash recovery.
+- ~660 lines of Go: task scheduling, partitioned intermediate files, atomic renames, and reassigning tasks when a worker dies.
+- passes `test-mr.sh`, including worker crashes.
 
 ## Raft (`raft/src/raft/raft.go`)
 
-- elections (3A), log replication and fast-backup (3B), persistence (3C), and snapshots / `InstallSnapshot` (3D).
-- originally built through 3C by hand (with early 2025 agent friction), then finished and refactored in [PR #1](https://github.com/loganhutcheson/distributed-systems/pull/1) into 788 lines of lock-disciplined Go with a dedicated `sync.Cond` applier and snapshot-aware slice log.
-- all **28 tests (3A–3D)** pass under `go test -race`, verified across 3 consecutive stress runs on the hardest unreliable/crash/snapshot tests.
+- elections (3A), log replication (3B), persistence (3C) and snapshots (3D).
+- built through 3C by hand in 2025, then finished and refactored in [PR #1](https://github.com/loganhutcheson/distributed-systems/pull/1) (788 lines).
+- all **28 tests** pass under `go test -race`.
 
 ---
 

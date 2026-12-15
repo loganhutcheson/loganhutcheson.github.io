@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "bloxstyle"
-description: "A year-long build across custom Stable Diffusion LoRA training, data augmentation, Modal cloud GPU hosting, Qwen + ComfyUI, and 4-step FLUX.2 precision UV editing."
+description: "A year of Roblox clothing tools: a custom Stable Diffusion LoRA, Qwen + ComfyUI on Modal, and FLUX.2 UV editing."
 ---
 
-my longest-running personal build—a year of iterating across three model generations, from training custom Stable Diffusion LoRAs from scratch to running a serverless GPU web app and narrowing down to surgical edits on a fixed `585 × 559` Roblox shirt template.
+a year of work across three model generations: training my own Stable Diffusion LoRA, running a serverless GPU web app, then editing small regions of a fixed `585 × 559` Roblox shirt template.
 
 [source](https://github.com/loganhutcheson/bloxstyle)
 
@@ -17,7 +17,7 @@ my longest-running personal build—a year of iterating across three model gener
 
 - **dataset:** scraped ~500 Roblox shirt templates (`416` cleaned in `shirt_set.tar`) and grew them to ~8,000 examples using [data augmentation](https://en.wikipedia.org/wiki/Data_augmentation)—shading passes, rotations, and padding to keep every `585 × 559` UV border intact.
 - **LoRA training:** hand-rolled rank-16 SD 1.5 cross-attention LoRA layers in PyTorch/Diffusers alongside a Lineart ControlNet LoRA, testing across 300+ saved checkpoints.
-- **first cloud deploy:** served it on **Modal A10G** GPUs behind Next.js on Vercel. full-template generation held the UV seams, but regenerating the whole shirt got in the way whenever someone just wanted to tweak one detail.
+- **first cloud deploy:** served it on **Modal A10G** GPUs behind Next.js on Vercel. full-template generation kept the UV seams, but changing one detail meant regenerating the whole shirt.
 
 <div class="image-row equal-images">
   <a href="{{ '/assets/images/roblox-clothing/teaching-shading.png' | relative_url }}" aria-label="Full image: Shaded blue hoodie texture trained via data augmentation"><img src="{{ '/assets/images/roblox-clothing/teaching-shading.webp' | relative_url }}" width="585" height="559" alt="Shaded blue hoodie texture trained via data augmentation"></a>
@@ -28,7 +28,7 @@ my longest-running personal build—a year of iterating across three model gener
 ## version 2 — Qwen + ComfyUI on Modal
 
 - **workflow:** moved to Qwen Image Edit 2509 BF16 wired through a 24-node ComfyUI graph (3 reference images, 8-step Lightning LoRA, and ControlNet Union with DWPose + Depth Anything).
-- **Modal & warm-boot UX:** packaged the weights and ComfyUI graph onto serverless [Modal](https://modal.com/) GPUs. cold starts timed out user requests, so I added background [warm-boot pings](https://github.com/loganhutcheson/bloxstyle/commit/0d9cbd3) on page load to spin the GPU up before anyone clicked generate.
+- **Modal & warm-boot UX:** packaged the weights and ComfyUI graph onto serverless [Modal](https://modal.com/) GPUs. cold starts timed out requests, so the page sends a [warm-up ping](https://github.com/loganhutcheson/bloxstyle/commit/0d9cbd3) on load to start the GPU before anyone clicks generate.
 - **product stack:** added Google sign-in, Prisma credit tracking with automatic refunds on upstream errors, and Stripe checkout.
 
 <p><a href="{{ '/assets/images/roblox-clothing/qwen-comfyui.png' | relative_url }}" aria-label="Full image: 24-node Qwen Image Edit ComfyUI workflow graph"><img src="{{ '/assets/images/roblox-clothing/qwen-comfyui.webp' | relative_url }}" width="1600" height="1274" style="width:100%;height:auto;border-radius:6px;display:block;margin:24px 0" alt="24-node Qwen Image Edit ComfyUI workflow graph"></a></p>

@@ -1,10 +1,10 @@
 ---
 layout: post
 title: "jetson stuff"
-description: "An 8 GB Jetson Orin Nano Super repurposed across hardware bring-up, a 25 ms TensorRT driving-model server, a JetPack 7.2.2 OTA, and local LLMs."
+description: "An 8 GB Jetson Orin Nano Super: hardware bring-up, a 25 ms TensorRT model server, a JetPack 7.2.2 upgrade and local LLMs."
 ---
 
-one 8 GB Jetson Orin Nano Super sitting on my desk that keeps getting drafted into new jobs. it’s been a camera/sensor bench, a real-time TensorRT inference box for a comma 4, a tiny desk clock, and now a fresh JetPack 7.2.2 box for local LLM experiments.
+an 8 GB Jetson Orin Nano Super on my desk. it’s been a camera and sensor bench, a TensorRT inference box for a comma 4, a desk clock, and now a JetPack 7.2.2 box for local LLMs.
 
 [source + setup](https://github.com/loganhutcheson/jetson-lab)
 
@@ -26,10 +26,10 @@ one 8 GB Jetson Orin Nano Super sitting on my desk that keeps getting drafted in
 
 ## Panini case OLED clock
 
-- a 128×64 I²C OLED (`i2c-7 @ 0x3c`) running a 12-hour clock via systemd on boot, reachable anywhere over Tailscale.
-- added an NTP startup-sync guard (`timedatectl NTPSynchronized=yes`) after cold boots kept starting the clock in `1969-12-31` and freezing the display.
+- a 128×64 I²C OLED (`i2c-7 @ 0x3c`) showing a 12-hour clock, started by systemd at boot.
+- the clock now waits for NTP sync (`timedatectl NTPSynchronized=yes`); cold boots used to start it at `1969-12-31` and freeze the display.
 
 ## where it started — the posture prototype
 
 - dual IMX219 CSI cameras through Argus/GStreamer, I²C IMU + OLED, GPIO buzzer, a C++20 bounded-queue sensor runtime, and Python YOLO pose inference.
-- honestly, the posture-classifier idea itself turned out finicky and didn’t go well—so I retired it. the real payoff was the Linux hardware bring-up (device-tree overlays, bus numbering, pinmux, and systemd) that made everything after it way faster.
+- the posture classifier didn’t work well, so I retired it. the Linux bring-up it needed (device-tree overlays, bus numbering, pinmux, systemd) made everything after it faster.
