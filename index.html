@@ -7,14 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logan Hutcheson — Embedded Systems &amp; Networking</title>
 <meta name="description" content="Software engineer working on embedded Linux, platform bring-up, and networking. Projects in Jetson sensor integration, distributed systems, and image editing.">
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=short-list">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=previews">
 </head>
 <body class="home">
 <main>
 <header>
 <h1>Logan Hutcheson</h1>
 <p><strong>Software engineer · Cisco</strong><br>Embedded Linux &amp; networking</p>
-<button hidden type="button"><img src="assets/images/dragon.png" alt="Pixel dragon" width="512" height="512"><span aria-hidden="true"></span></button>
+<button aria-label="Breathe fire" title="Breathe fire" hidden type="button"><img src="assets/images/dragon.png" alt="Pixel dragon" width="512" height="512"><span aria-hidden="true">🔥</span></button>
 <nav aria-label="Contact and profiles">
 <a href="mailto:loganchutcheson@gmail.com">email</a>
 <a href="https://github.com/loganhutcheson">github</a>
@@ -29,44 +29,41 @@
 <h3><a href="{{ '/2026/09/12/roblox-clothing-generator.html' | relative_url }}">Bloxstyle <span aria-hidden="true">→</span></a></h3>
 <p>Roblox clothing · 3D preview</p>
 <div class="project-links"><a href="https://github.com/loganhutcheson/bloxstyle">code</a></div>
+<details><summary>Preview</summary><div class="sample"><img src="/assets/images/roblox-clothing/shirt-gen-001.webp" alt="Generated mosaic shirt texture"></div></details>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">02</span><div>
 <h3><a href="{{ '/2026/03/24/jetson-project-1.html' | relative_url }}">Jetson Orin Nano <span aria-hidden="true">→</span></a></h3>
 <p>Qwen3.5-9B · 12.8 tokens/s</p>
 <div class="project-links"><a href="https://github.com/loganhutcheson/jetson-lab">code</a></div>
+<details><summary>Preview</summary><div class="sample"><img src="/assets/images/jetson/posture-overlay.webp" alt="Jetson camera posture overlay"></div></details>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">03</span><div>
 <h3><a href="{{ '/2026/10/31/distributed-systems.html' | relative_url }}">Distributed systems <span aria-hidden="true">→</span></a></h3>
 <p>Go · MapReduce · Raft</p>
 <div class="project-links"><a href="https://github.com/loganhutcheson/distributed-systems">code</a></div>
+<details><summary>Preview</summary><div class="sample"><b>Raft · log replication</b><br>Leader → Followers → Majority → Commit</div></details>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">04</span><div>
 <h3><a href="{{ '/building-a-workflow/' | relative_url }}">Workflow <span aria-hidden="true">→</span></a></h3>
 <p>Keyboard-first macOS &amp; Linux</p>
+<details><summary>Preview</summary><div class="sample"><img src="/assets/images/workflow/tmux-copy-mode.webp" alt="Keyboard selection in tmux copy mode"></div></details>
 </div></article>
 <article class="project">
 <span class="number" aria-hidden="true">05</span><div>
 <h3><a href="https://github.com/loganhutcheson/hackerrank-orchestrate">HackerRank Orchestrate ↗</a></h3>
 <p>AI agents · Account auditing</p>
+<details><summary>Preview</summary><div class="sample"><b>Deletion audit</b><br>Files → Local analysis → Proposed fixes (CSV)</div></details>
 </div></article>
+</section>
+<section aria-labelledby="activity">
+<h2 id="activity">Recent pushes</h2>
+<div id="pushes"><a href="https://github.com/loganhutcheson?tab=overview">GitHub activity ↗</a></div>
 </section>
 <footer><a href="https://github.com/loganhutcheson/git-koi">Dragon source</a> · Research Triangle Park, NC</footer>
 </main>
-<script>
-    const dragon = document.querySelector('button');
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    function animate(playing) {
-      dragon.querySelector('img').src = 'assets/images/dragon.' + (playing ? 'gif' : 'png');
-      dragon.querySelector('span').textContent = playing ? 'Ⅱ' : '▶';
-      dragon.setAttribute('aria-label', playing ? 'Pause dragon' : 'Play dragon');
-      dragon.onclick = () => animate(!playing);
-    }
-    animate(!motion.matches);
-    motion.addEventListener('change', () => animate(!motion.matches));
-    dragon.hidden = false;
-  </script>
+<script src="/assets/home.js" defer></script>
 </body>
 </html>

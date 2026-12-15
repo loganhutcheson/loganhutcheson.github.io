@@ -62,3 +62,16 @@ h1{color:#f92672}h2,h3{color:#a6e22e}.eyebrow{color:#e6db74}.project .meta{color
   .home .number { display: none }
   .home h3 { font-size: 1.1rem }
 }
+
+.home details { grid-column: 1 / -1; font-size: .88rem }
+.home summary { width: fit-content; cursor: pointer; color: var(--accent); padding: 4px 0 }
+.sample { padding: 12px; border-left: 2px solid var(--accent); background: #11131e }
+.sample img { display: block; max-height: 260px; margin: auto }
+.sample b { color: #a6e22e }
+#pushes a { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; overflow-wrap: anywhere }
+#pushes time { white-space: nowrap; color: var(--muted); font-size: .9rem }
+.home button i {
+  position: absolute; left: 21%; top: 50%; width: 7%; aspect-ratio: 1;
+  background: #fff; box-shadow: 0 0 6px 4px #0df, 0 0 12px 7px #364aff;
+  pointer-events: none;
+}
