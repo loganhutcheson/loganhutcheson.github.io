@@ -18,8 +18,8 @@ an 8 GB Jetson Orin Nano Super on my desk. it’s been a camera and sensor bench
 
 ## real-time TensorRT inference (`JetLink` + comma 4)
 
-- deployed the open-source JetLink server (Dockerized `jetlink-server` systemd service) with a TensorRT `Orin-sm87` engine for Cinque Terre Model V2 (`CTMV2`) over a direct gigabit Ethernet link (`10.55.0.1:5599`).
-- benchmarked **24.7 ms mean / 24.99 ms p99** at 20 Hz (0/110 frames over the 50 ms budget) with ~4-second preload recovery on reboot. parked and backed up to a Raspberry Pi before the JetPack 7 OTA.
+- deployed the open-source JetLink server (Dockerized `jetlink-server` systemd service) with a TensorRT `Orin-sm87` engine for Cinque Terre Model V2 (`CTMV2`), listening on a static address for a direct gigabit Ethernet link to the comma 4.
+- benchmarked **24.7 ms mean / 24.99 ms p99** at 20 Hz (0/110 frames over the 50 ms budget) with ~4-second preload recovery on reboot. this was a bench test with the client on the Jetson itself; I haven’t tested it in the car. parked and backed up to a Raspberry Pi before the JetPack 7 OTA.
 
 ## Panini case OLED clock
 
