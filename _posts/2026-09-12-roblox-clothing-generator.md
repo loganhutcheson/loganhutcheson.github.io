@@ -15,7 +15,7 @@ a year of work across three model generations: training my own Stable Diffusion 
 
 ## version 1 — dataset, custom LoRA & Modal A10G
 
-- **dataset:** scraped ~500 Roblox shirt templates (`416` cleaned in `shirt_set.tar`) and grew them to ~8,000 examples using [data augmentation](https://en.wikipedia.org/wiki/Data_augmentation)—shading passes, rotations, and padding to keep every `585 × 559` UV border intact.
+- **dataset:** collected ~500 public Roblox shirt templates (`416` cleaned in `shirt_set.tar`) and grew them to ~8,000 examples using [data augmentation](https://en.wikipedia.org/wiki/Data_augmentation)—shading passes, rotations, and padding to keep every `585 × 559` UV border intact.
 - **LoRA training:** hand-rolled rank-16 SD 1.5 cross-attention LoRA layers in PyTorch/Diffusers alongside a Lineart ControlNet LoRA, testing across 300+ saved checkpoints.
 - **first cloud deploy:** served it on **Modal A10G** GPUs behind Next.js on Vercel. full-template generation kept the UV seams, but changing one detail meant regenerating the whole shirt.
 
@@ -37,6 +37,4 @@ a year of work across three model generations: training my own Stable Diffusion 
 
 - **targeted editing:** switched to 4-step **FLUX.2 Klein 4B** running locally on Apple Silicon MPS and on scale-to-zero **Modal L40S** containers with a persistent Hugging Face volume cache.
 - **watch editor & 3D preview:** built a TypeScript canvas tool that wraps watch geometry across the arm UV faces, sends only a `512 × 512` masked crop to FLUX so surrounding pixels stay untouched, and renders live 3D Three.js avatar previews.
-- **outcomes:** completed [Lanturn](https://lanturn.ai/)’s Founding Sprint, accepted a **$100 founder’s grant**, and hit **60 organic Google Search clicks in 28 days** on `robloxclothing.com`.
-
-<p><a href="{{ '/assets/images/roblox-clothing/search-impact.png' | relative_url }}" aria-label="Full image: Google Search Impact badge showing 60 clicks in 28 days"><img src="{{ '/assets/images/roblox-clothing/search-impact.webp' | relative_url }}" width="926" height="1174" style="max-width:380px;width:100%;height:auto;border-radius:8px;display:block;margin:24px 0" alt="Google Search Impact: 60 clicks in 28 days for robloxclothing.com"></a></p>
+- **outcomes:** completed [Lanturn](https://lanturn.ai/)’s Founding Sprint and shipped a live deployment at `robloxclothing.com`.

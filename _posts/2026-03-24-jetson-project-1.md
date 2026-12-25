@@ -8,10 +8,7 @@ an 8 GB Jetson Orin Nano Super on my desk. it’s been a camera and sensor bench
 
 [source + setup](https://github.com/loganhutcheson/jetson-lab)
 
-<div class="image-row">
-  <a href="{{ '/assets/images/jetson/irl_setup.jpg' | relative_url }}" aria-label="Full image: Jetson Orin Nano with CSI camera and I2C OLED display"><img src="{{ '/assets/images/jetson/irl_setup.webp' | relative_url }}" width="800" height="1067" alt="Jetson Orin Nano with CSI camera and I2C OLED display"></a>
-  <a href="{{ '/assets/images/jetson/posture-overlay.jpg' | relative_url }}" aria-label="Full image: Privacy-blurred YOLO detection overlay from the CSI camera pipeline"><img src="{{ '/assets/images/jetson/posture-overlay.webp' | relative_url }}" width="800" height="450" alt="Privacy-blurred YOLO detection overlay from the CSI camera pipeline"></a>
-</div>
+<p><a href="{{ '/assets/images/jetson/irl_setup.jpg' | relative_url }}" aria-label="Full image: Jetson Orin Nano with CSI camera and I2C OLED display"><img src="{{ '/assets/images/jetson/irl_setup.webp' | relative_url }}" width="800" height="1067" style="max-width:440px;width:100%;height:auto;border-radius:6px;display:block;margin:24px 0" alt="Jetson Orin Nano with CSI camera and I2C OLED display"></a></p>
 
 ## JetPack 7.2.2 OTA & local Qwen3.5-9B (current)
 
@@ -21,7 +18,7 @@ an 8 GB Jetson Orin Nano Super on my desk. it’s been a camera and sensor bench
 
 ## real-time TensorRT inference (`JetLink` + comma 4)
 
-- built a TensorRT `Orin-sm87` engine for Cinque Terre Model V2 (`CTMV2`) inside a Dockerized `jetlink-server` systemd service over a direct gigabit Ethernet link (`10.55.0.1:5599`).
+- deployed the open-source JetLink server (Dockerized `jetlink-server` systemd service) with a TensorRT `Orin-sm87` engine for Cinque Terre Model V2 (`CTMV2`) over a direct gigabit Ethernet link (`10.55.0.1:5599`).
 - benchmarked **24.7 ms mean / 24.99 ms p99** at 20 Hz (0/110 frames over the 50 ms budget) with ~4-second preload recovery on reboot. parked and backed up to a Raspberry Pi before the JetPack 7 OTA.
 
 ## Panini case OLED clock
@@ -33,3 +30,5 @@ an 8 GB Jetson Orin Nano Super on my desk. it’s been a camera and sensor bench
 
 - dual IMX219 CSI cameras through Argus/GStreamer, I²C IMU + OLED, GPIO buzzer, a C++20 bounded-queue sensor runtime, and Python YOLO pose inference.
 - the posture classifier didn’t work well, so I retired it. the Linux bring-up it needed (device-tree overlays, bus numbering, pinmux, systemd) made everything after it faster.
+
+<p><a href="{{ '/assets/images/jetson/posture-overlay.jpg' | relative_url }}" aria-label="Full image: Privacy-blurred YOLO detection overlay from the retired CSI camera prototype"><img src="{{ '/assets/images/jetson/posture-overlay.webp' | relative_url }}" width="800" height="450" style="max-width:600px;width:100%;height:auto;border-radius:6px;display:block;margin:20px 0" alt="Privacy-blurred YOLO detection overlay from the retired CSI camera prototype"></a></p>

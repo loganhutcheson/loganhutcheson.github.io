@@ -22,7 +22,7 @@ the [MIT 6.824](https://pdos.csail.mit.edu/6.824/) labs in Go, to practice concu
 ## Raft (`raft/src/raft/raft.go`)
 
 - elections (3A), log replication (3B), persistence (3C) and snapshots (3D).
-- built through 3C by hand in 2025, then finished and refactored in [PR #1](https://github.com/loganhutcheson/distributed-systems/pull/1) (788 lines).
+- elections, log replication and persistence (3A–3C) written by hand through March 2025; snapshots (3D) and the final refactor were finished with an agent in November 2026 ([PR #1](https://github.com/loganhutcheson/distributed-systems/pull/1), 788 lines).
 - all **28 tests** pass under `go test -race`.
 
 ---

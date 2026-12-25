@@ -1,6 +1,7 @@
 \documentclass{resume}
 \usepackage[left=0.55in,top=0.55in,right=0.55in,bottom=0.55in]{geometry}
 \usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
 
 \name{Logan Hutcheson}
 \address{(706) 714-0527 \quad $\diamond$ \quad \href{mailto:loganchutcheson@gmail.com}{\texttt{loganchutcheson@gmail.com}}}
@@ -10,42 +11,61 @@
 
 \begin{rSection}{PROFESSIONAL EXPERIENCE}
 
-\begin{rSubsection}{Software Engineer --- Enterprise Routing}{2026 -- Present}{Research Triangle Park, NC}{}
-\item Work with vendors on initial bring-up and integration of high-performance server hardware for routers
-\item Develop automated tests and AI agent workflows for validating enterprise routers
+\begin{rSubsection}{Software Engineer, Cisco Systems --- Enterprise Routing}{Jun 2026 -- Present}{Research Triangle Park, NC}{}
+\item Implemented IOS XE backplane link statistics that expose internal congestion, verified against hardware counters
+\item Traced a NETCONF reload defect to session shutdown handling and merged the fix, verified by packet capture
+\item Validated ConnectX-8 on NVIDIA Grace; baselined Arm Catalyst 8000V at 100 GbE, finding RX saturation
+\item Brought up a newer Linux kernel in a virtual Arm router, isolating kernel, module and console boot failures
+\item Built a 17-case pyATS/Genie hardware regression suite, mentored contributors and added an AI test agent
+\item Working with vendors on bring-up and integration of high-performance server hardware for routers
 \end{rSubsection}
 
-\begin{rSubsection}{Software Engineer --- Enterprise Wireless}{2021 -- 2025}{San Francisco Bay Area, CA}{}
-\item Firmware lead for CW9162, CW9163, and CW9179 Wi-Fi 6E/7 APs on Qualcomm SoCs, bring-up to manufacturing
-\item Developed Linux kernel drivers and U-Boot components for networking, storage, and I\textsuperscript{2}C peripherals
+\begin{rSubsection}{Software Engineer, Cisco Systems --- Enterprise Wireless}{Feb 2021 -- May 2025}{San Francisco Bay Area, CA}{}
+\item Firmware lead for CW9162, CW9163, and CW9179 Wi-Fi 6E/7 APs, including Cisco's first outdoor Wi-Fi 6E AP
+\item Took Qualcomm-based platforms from prototype bring-up through manufacturing handoff
+\item Developed Linux kernel drivers and U-Boot components for Ethernet, NAND/NOR/eMMC, and I\textsuperscript{2}C peripherals
 \item Shipped crash-dump collection with Qualcomm and used DDR dumps to trace silent reboots on deployed APs
-\item Implemented AP-side PoE negotiation and validated it across switch generations using packet captures
+\item Implemented LLDP/CDP power negotiation, validated across switch generations using packet captures
+\item Debugged board-level hardware and firmware failures with JTAG, early-boot memory dumps, and kernel tracing
 \end{rSubsection}
 
-\begin{rSubsection}{Software Engineer Intern}{May--Aug 2020}{}{}
-\item Built a unit-testing framework and automation APIs for a Docker-based virtualized test platform
+\begin{rSubsection}{Software Engineer Intern, Cisco Systems}{May 2020 -- Aug 2020}{}{}
+\item Built a pyATS test framework that automates setup of virtual controllers, access points and clients
 \end{rSubsection}
 
-\begin{rSubsection}{ORISE Research Fellow, U.S. Environmental Protection Agency}{2017 -- 2020}{Athens, GA}{}
+\begin{rSubsection}{ORISE Research Fellow, U.S. Environmental Protection Agency}{Oct 2017 -- May 2020}{Athens, GA}{}
 \item Conducted metabolomics research and maintained NMR instrumentation for environmental water analysis
+\end{rSubsection}
+
+\end{rSection}
+
+\begin{rSection}{PROJECTS}
+
+\begin{rSubsection}{\href{https://loganhutcheson.com/2026/03/24/jetson-project-1.html}{Jetson Orin Nano Edge Inference}}{2026}{}{}
+\item Upgraded the board remotely from L4T R36.5 to R39.2 with an image-based OTA across both bootloader slots
+\item Deployed the open-source JetLink TensorRT server under systemd; measured 25 ms p99 at 20 Hz (50 ms budget)
+\end{rSubsection}
+
+\begin{rSubsection}{\href{https://github.com/loganhutcheson/distributed-systems}{Distributed Systems in Go}}{2023 -- 2025}{}{}
+\item Implemented MapReduce, a key/value server, and Raft election, replication and persistence (MIT 6.824 labs)
 \end{rSubsection}
 
 \end{rSection}
 
 \begin{rSection}{TECHNICAL SKILLS}
 \begin{tabular}{@{} >{\bfseries}l @{\hspace{3ex}} p{5.85in} @{}}
-Languages & C, C++, Python, Shell \\
-Systems & Linux, Embedded Linux, Linux Kernel, IOS XE, U-Boot, OpenWrt, Yocto, BitBake \\
-Hardware & Board Bring-Up, Arm64, Qualcomm SoCs, PCIe, SR-IOV, I\textsuperscript{2}C, JTAG \\
+Languages & C, C++, Python, Go, Shell \\
+Systems & Embedded Linux, Linux Kernel, IOS XE, U-Boot, OpenWrt, Yocto, BitBake \\
+Hardware & Board Bring-Up, Arm64, ConnectX-8, Qualcomm SoCs, PCIe, SR-IOV, I\textsuperscript{2}C, JTAG \\
 Networking & Ethernet (100 GbE), TCP/IP, UDP, Layer 2/3, NETCONF, LLDP, CDP, PoE \\
-Debugging \& Test & GDB, kernel tracing, early-boot diagnostics, Wireshark, tcpdump, pyATS, Genie, Spirent \\
-Tools & Git, Docker \\
+Debugging \& Test & GDB, kernel tracing, Wireshark, tcpdump, pyATS, Genie, Spirent \\
+Tools & Git, Docker, AI agent workflows \\
 Certification & CWNA (Certified Wireless Network Administrator) \\
 \end{tabular}
 \end{rSection}
 
 \begin{rSection}{EDUCATION}
-\textbf{University of Georgia, Honors Program, Athens, GA} \hfill \textbf{2020} \\
+\textbf{University of Georgia, Honors Program, Athens, GA} \hfill \textbf{Aug 2016 -- Dec 2020} \\
 B.S. Computer Science \quad $\diamond$ \quad B.S. Biology \\
 Phi Beta Kappa
 \end{rSection}
